@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lectura Markdown</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <button id="btn-open" title="Abrir archivo (⌘O)">Abrir</button>
+      <button id="btn-save" title="Guardar (⌘S)">Guardar</button>
+      <button id="btn-close" title="Cerrar archivo">Cerrar</button>
+    </div>
+    <div class="toolbar-center">
+      <span id="file-name">Sin título</span><span id="dirty-dot" hidden>&nbsp;•</span>
+    </div>
+    <div class="toolbar-right">
+      <span id="status-msg"></span>
+    </div>
+  </header>
+
+  <main class="panes">
+    <section class="pane">
+      <div class="pane-label">Markdown</div>
+      <textarea id="source" spellcheck="false"
+        placeholder="Escribe Markdown aquí, o abre un archivo…"></textarea>
+    </section>
+    <div class="divider" aria-hidden="true"></div>
+    <section class="pane">
+      <div class="pane-label">Vista formateada (editable)</div>
+      <div id="preview" class="preview" contenteditable="true"></div>
+    </section>
+  </main>
+
+  <input type="file" id="file-input" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/turndown.js"></script>
+  <script src="vendor/turndown-plugin-gfm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
